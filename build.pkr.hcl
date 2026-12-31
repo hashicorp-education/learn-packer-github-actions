@@ -29,19 +29,19 @@ source "amazon-ebs" "ubuntu-lts" {
   ami_regions = ["us-west-1"]
 }
 
-build {
-  # HCP Packer settings
-  hcp_packer_registry {
-    bucket_name = "learn-packer-github-actions"
-    description = <<EOT
+# HCP Packer settings
+hcp_packer_registry {
+  bucket_name = "learn-packer-github-actions"
+  description = <<EOT
 This is an image for HashiCups.
-    EOT
+  EOT
 
-    bucket_labels = {
-      "hashicorp-learn" = "learn-packer-github-actions",
-    }
+  bucket_labels = {
+    "hashicorp-learn" = "learn-packer-github-actions",
   }
+}
 
+build {
   sources = [
     "source.amazon-ebs.ubuntu-lts",
   ]
